@@ -1,0 +1,200 @@
+/* Base styles */
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #0a5c36;
+  color: #ffffff;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.app {
+  background-color: #1e7d4e;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 1000px;
+  text-align: center;
+}
+
+h1 {
+  color: #ffd700;
+  margin-bottom: 20px;
+  font-size: 2.5em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+h2, h3 {
+  color: #ffd700;
+  margin: 15px 0;
+}
+
+/* Controls */
+.controls {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  align-items: center;
+}
+
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1em;
+}
+
+.controls input {
+  width: 50px;
+  padding: 5px;
+  border-radius: 5px;
+  border: none;
+  text-align: center;
+}
+
+.controls input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #cccccc;
+}
+
+.button {
+  background-color: #ffd700;
+  color: #0a5c36;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #cccccc;
+}
+
+.button:hover:not(:disabled) {
+  background-color: #ffed4e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Game area */
+.game-area {
+  margin-top: 20px;
+}
+
+.dealer-section, .player-section {
+  margin: 20px 0;
+}
+
+/* Hands */
+.hand {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: -15px;
+  margin: 15px 0;
+  min-height: 150px;
+}
+
+.card-container {
+  display: inline-block;
+  margin: 0 -10px;
+  perspective: 1000px;
+  width: 100px;
+  height: 140px;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+  backface-visibility: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Card flip container */
+.card-flip-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.card-back {
+  transform: rotateY(0deg);
+}
+
+.card-front {
+  transform: rotateY(180deg);
+}
+
+/* Card draw animation */
+@keyframes drawCard {
+  0% {
+    opacity: 0;
+    transform: translateY(-100px) translateX(var(--card-offset, 0px));
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(var(--card-offset, 0px));
+  }
+}
+
+/* Player hand container */
+.player-hand-container {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 15px;
+  margin: 15px 0;
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.player-hand-container.active {
+  border-color: #ffd700;
+}
+
+.hand-controls {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hand {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .card-container {
+    margin: 5px;
+    width: 80px;
+    height: 112px;
+  }
+}
